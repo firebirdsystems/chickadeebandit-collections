@@ -69,11 +69,13 @@ describe("shareable.collection", () => {
     expect(item.calendar).toBeUndefined();
   });
 
-  // A read ACL (uploader-only, say) would hide every photo not uploaded by the
-  // adult who made the link.
-  it("serves each item's picture, with no file read ACL in the way", () => {
+  // file_acls.read "rows": a picture opens for whoever can read a photo row
+  // naming it, so the page serves every item's picture the link's creator can
+  // read. An uploader-shaped rule (uploader_only) would hide every photo not
+  // uploaded by the adult who made the link.
+  it("serves each item's picture, read through the photo rows that name it", () => {
     expect(feed.files_column).toBe("cover_file_ids");
-    expect(manifest.file_acls?.read).toBeUndefined();
+    expect(manifest.file_acls?.read).toBe("rows");
   });
 
   it("is the item type the page mints, for adults", () => {

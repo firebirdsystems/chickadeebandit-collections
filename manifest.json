@@ -101,6 +101,9 @@
       ]
     }
   },
+  "file_acls": {
+    "read": "rows"
+  },
   "file_columns": {
     "photos": { "columns": ["file_id", "thumb_file_id", "cutout_file_id", "cutout_thumb_file_id"] }
   },
